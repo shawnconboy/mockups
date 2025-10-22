@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Appliance Warehouse — Service Repair Request</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <header class="brand">
+            <div class="logo">AW</div>
+            <div>
+                <h1>Appliance Warehouse</h1>
+                <p class="tag">Service Repair Request</p>
+            </div>
+        </header>
+
+        <form id="repairForm" class="card" novalidate>
+            <section class="section">
+                <h2>Contact Information</h2>
+                <div class="grid">
+                    <label class="field">
+                        <span>Full name</span>
+                        <input type="text" name="name" id="name" placeholder="Jane Q. Customer" required />
+                    </label>
+                    <label class="field">
+                        <span>Email</span>
+                        <input type="email" name="email" id="email" placeholder="jane@example.com" required />
+                    </label>
+                    <label class="field">
+                        <span>Phone</span>
+                        <input type="tel" name="phone" id="phone" placeholder="(555) 555-5555" required />
+                    </label>
+                    <label class="field">
+                        <span>Preferred contact</span>
+                        <select name="contactMethod" id="contactMethod">
+                            <option value="email">Email</option>
+                            <option value="phone">Phone</option>
+                            <option value="text">Text</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Service Address</h2>
+                <div class="grid">
+                    <label class="field full">
+                        <span>Street address</span>
+                        <input type="text" name="address" id="address" placeholder="123 Main St" required />
+                    </label>
+                    <label class="field">
+                        <span>City</span>
+                        <input type="text" name="city" id="city" placeholder="Anytown" required />
+                    </label>
+                    <label class="field">
+                        <span>State / Province</span>
+                        <input type="text" name="state" id="state" placeholder="CA" required />
+                    </label>
+                    <label class="field">
+                        <span>ZIP / Postal</span>
+                        <input type="text" name="zip" id="zip" placeholder="90210" required />
+                    </label>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Appliance Details</h2>
+                <div class="grid">
+                    <label class="field">
+                        <span>Appliance type</span>
+                        <select name="applianceType" id="applianceType" required>
+                            <option value="">Select</option>
+                            <option>Refrigerator</option>
+                            <option>Washer</option>
+                            <option>Dryer</option>
+                            <option>Range / Oven</option>
+                            <option>Dishwasher</option>
+                            <option>Microwave</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Brand</span>
+                        <input type="text" name="brand" id="brand" placeholder="Whirlpool" />
+                    </label>
+                    <label class="field">
+                        <span>Model</span>
+                        <input type="text" name="model" id="model" placeholder="WRS325SDHZ" />
+                    </label>
+                    <label class="field">
+                        <span>Serial number</span>
+                        <input type="text" name="serial" id="serial" placeholder="SN12345678" />
+                    </label>
+                    <label class="field full">
+                        <span>Problem description</span>
+                        <textarea name="problem" id="problem" rows="4"
+                            placeholder="Describe the issue in as much detail as possible" required></textarea>
+                    </label>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Schedule Repair</h2>
+                <p class="muted">Pick a preferred date and time window. We'll contact you to confirm availability.</p>
+                <div class="grid schedule">
+                    <label class="field">
+                        <span>Preferred date</span>
+                        <input type="date" name="date" id="date" required />
+                    </label>
+                    <label class="field">
+                        <span>Preferred time</span>
+                        <select name="time" id="time" required>
+                            <option value="">Select a window</option>
+                            <option>8:00 AM - 10:00 AM</option>
+                            <option>10:00 AM - 12:00 PM</option>
+                            <option>12:00 PM - 2:00 PM</option>
+                            <option>2:00 PM - 4:00 PM</option>
+                            <option>4:00 PM - 6:00 PM</option>
+                        </select>
+                    </label>
+                    <label class="field full">
+                        <span>Additional notes</span>
+                        <input type="text" name="notes" id="notes"
+                            placeholder="Gate code, parking tips, pet info, etc." />
+                    </label>
+                </div>
+            </section>
+
+            <section class="section actions">
+                <label class="checkbox">
+                    <input type="checkbox" name="consent" id="consent" required />
+                    <span>I consent to Appliance Warehouse contacting me about this service request.</span>
+                </label>
+
+                <div class="buttons">
+                    <button type="reset" class="btn btn-ghost">Reset</button>
+                    <button type="submit" class="btn btn-primary">Request Repair</button>
+                </div>
+            </section>
+        </form>
+
+        <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-card">
+                <h3 id="modalTitle">Confirm your request</h3>
+                <div id="modalBody" class="modal-body"></div>
+                <div class="modal-actions">
+                    <button id="modalClose" class="btn btn-ghost">Close</button>
+                    <button id="modalConfirm" class="btn btn-primary">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
